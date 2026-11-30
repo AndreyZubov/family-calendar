@@ -25,7 +25,7 @@ COPY frontend/ ./
 RUN npm run build
 
 # ---- 2. Backend: compile a static binary with the frontend embedded ----------
-FROM --platform=$BUILDPLATFORM golang:1.27.3-alpine@sha256:fa3d596898d9f126af7c01d14ee7597bab3f39cccf392ef36b69fe77cd681f18 AS backend
+FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS backend
 WORKDIR /src/backend
 # CGO off: a fully static binary that runs on distroless/static.
 # GOTOOLCHAIN=local: build with this image's Go, never download another.
