@@ -16,7 +16,7 @@
 # so no extra, unpinned frontend image is pulled at build time.
 
 # ---- 1. Frontend: install exactly the locked dependencies and build ----------
-FROM --platform=$BUILDPLATFORM node:24.22.2-alpine@sha256:a34ab6d7f6f4813f4d0c5469d74685604b962fbdbf5793a7bc7b4998ecb867c8 AS frontend
+FROM --platform=$BUILDPLATFORM node:26.14.0-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS frontend
 WORKDIR /src/frontend
 # Dependencies first: this layer is cached until package*.json change.
 COPY frontend/package.json frontend/package-lock.json frontend/.npmrc ./
